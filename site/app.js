@@ -128,9 +128,10 @@ async function route() {
   viewer();
 }
 
-// "(devicePixelRatio || 1) * 1.6" = почти все фото на 1080p мониторе при отрытии будут грузить наименее сжатую версию фото (2560). Можно и 1.3, 1.6 это запас для 1:1 фото.
+// "(devicePixelRatio || 1) * 1.6" = все фото открываются в 2560. "1.3" = все горизонтальные по прежнему 2560, а квадраты 1280, без множителя вообще вертикальные могут открываться в минимальном качестве.
+// Горизонтальные кадры берут 2560 при любом значении.
 const best = p => {
-  const need = Math.min(innerWidth, (innerHeight - 90) * p.w / p.h) * (devicePixelRatio || 1);
+  const need = Math.min(innerWidth, (innerHeight - 90) * p.w / p.h) * (devicePixelRatio || 1) * 1.3;
   return imgUrl((p.v.find(x => x[1] >= need) || p.v.at(-1))[0]);
 };
 const fdate = s => {
@@ -139,15 +140,37 @@ const fdate = s => {
   return isNaN(d) ? s : d.toLocaleDateString(lang, { dateStyle: 'long' }) + (s.length > 10 ? ', ' + s.slice(11, 16) : '');
 };
 
+// Показ в просмотре: сразу маленькая копия этого же кадра (никогда не предыдущее фото),
+// когда большая загрузилась и декодирована, подмена на неё
+const keep = [];
+function preload(url) {
+  const img = new Image();
+  img.src = url;
+  img.decode().catch(() => {});
+  keep.push(img);
+  if (keep.length > 6) keep.shift();
+}
+function show(p) {
+  const im = $('#vimg'), url = best(p);
+  im.alt = loc(p.title) || p.id;
+  if (im.dataset.url === url) return;
+  im.dataset.url = url;
+  const hi = new Image();
+  hi.src = url;
+  if (hi.complete) { im.src = url; return; }
+  im.src = imgUrl(p.v[0][0]);
+  const swap = () => { if (im.dataset.url === url) im.src = url; };
+  hi.decode().then(swap, swap);
+}
+
 function viewer() {
   const L = cur(), v = $('#viewer'), i = pid ? L.findIndex(p => p.id === pid) : -1;
   document.body.classList.toggle('lock', i >= 0);
   v.hidden = i < 0;
   if (i < 0) return;
-  const p = L[i], e = p.e || {}, im = $('#vimg');
-  im.alt = loc(p.title) || p.id;
-  im.src = best(p);
-  [L[i - 1], L[i + 1]].forEach(n => { if (n) new Image().src = best(n); });
+  const p = L[i], e = p.e || {};
+  show(p);
+  [L[i - 1], L[i + 1]].forEach(n => { if (n) preload(best(n)); });
   const m = [e.camera, e.lens, e.focal, e.aperture, e.shutter, e.iso, fdate(p.date)].filter(Boolean).join(' · ');
   $('#cap').innerHTML = (p.title ? `<b>${esc(loc(p.title))}</b>` : '') + (p.comment ? `<p>${esc(loc(p.comment))}</p>` : '') + (m ? `<small>${esc(m)}</small>` : '')
     + (p.original ? `<a class="orig" href="${esc(p.original)}" download target="_blank" rel="noopener">${esc(t('original'))}</a>` : '')
