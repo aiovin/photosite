@@ -1,0 +1,5 @@
+BUCKET=""                 # заполнить. имя корневого бакета с фото
+ACCOUNT_ID=""             # заполнить. account id
+PROFILE=""                # заполнить. профиль aws s3
+IMG_PREFIX="img"          # не менять. папка со сжатыми копиями, это конец imagesBase
+ORIG_PREFIX="originals"   # не менять. папка с оригиналами, это конец originalsBase

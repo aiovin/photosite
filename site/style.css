@@ -1,0 +1,560 @@
+
+/* ================= Палитра и настройки ================= */
+:root {
+  color-scheme: dark;
+
+  --bg: #222438;
+  --surface: #2b2e45;
+  --fg: #e3e5f0;
+  --mut: #a1a5bf;
+  --line: #41445e;
+  --accent: #79aaf5;
+  --viewer-bg: #1b1d2e;
+  --bg-image: none;
+  --bg-size: 600px;                 /* размер одной плитки узора */
+  --ph-bg: #34374e;                 /* заглушка, пока грузится фото */
+  --card-bg: rgb(0 0 0 / 0.12);     /* фон карточки приветствия */
+  --fs-bg: #111321;                 /* фон в полноэкранном режиме */
+
+  --shadow-s: 0 1px 2px rgba(10, 11, 24, .16), 0 2px 6px -2px rgba(10, 11, 24, .20);
+  --shadow-m: 0 2px 4px rgba(10, 11, 24, .18), 0 6px 14px -4px rgba(10, 11, 24, .24);
+  --shadow-l: 0 4px 8px rgba(10, 11, 24, .20), 0 12px 24px -6px rgba(10, 11, 24, .28);
+  --shadow-xl: 0 8px 16px rgba(10, 11, 24, .22), 0 20px 40px -8px rgba(10, 11, 24, .32);
+  --shadow-2xl: 0 12px 24px rgba(10, 11, 24, .26), 0 32px 64px -12px rgba(10, 11, 24, .38);
+  --shadow-3xl: 0 16px 32px rgba(10, 11, 24, .30), 0 48px 96px -16px rgba(10, 11, 24, .45);
+  --shadow-deep: 0 2px 4px rgba(10, 11, 24, .18), 0 8px 16px -2px rgba(10, 11, 24, .26), 0 24px 48px -8px rgba(10, 11, 24, .36);
+  --shadow-float: 0 6px 12px rgba(10, 11, 24, .20), 0 16px 32px -4px rgba(10, 11, 24, .30), 0 40px 80px -12px rgba(10, 11, 24, .42);
+  --shadow-hard: 0 4px 0 rgba(10, 11, 24, .28), 0 8px 16px rgba(10, 11, 24, .22);
+  --radius: 6px;
+
+  --gap: 6px;
+  --pad: clamp(16px, 4vw, 56px);
+  --hero-h: clamp(320px, 55vh, 560px);
+}
+
+/* ================= Светлая тема ================= */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --fg: #36395a;
+  --mut: #666a8a;
+  --line: #dadee1;
+  --accent: #1565c0;
+  --viewer-bg: #eeeeee;
+  --ph-bg: #dfe3ec;
+  --card-bg: rgb(255 255 255 / 0.7);
+  --fs-bg: #000000;
+
+  --shadow-s: 0 1px 2px rgba(45, 35, 66, .10), 0 2px 6px -2px rgba(45, 35, 66, .14);
+  --shadow-m: 0 2px 4px rgba(45, 35, 66, .12), 0 6px 14px -4px rgba(45, 35, 66, .20);
+  --shadow-l: 0 4px 8px rgba(45, 35, 66, .16), 0 12px 24px -6px rgba(45, 35, 66, .24);
+  --shadow-xl: 0 8px 16px rgba(45, 35, 66, .20), 0 20px 40px -8px rgba(45, 35, 66, .30);
+  --shadow-2xl: 0 12px 24px rgba(45, 35, 66, .24), 0 32px 64px -12px rgba(45, 35, 66, .38);
+  --shadow-3xl: 0 16px 32px rgba(45, 35, 66, .28), 0 48px 96px -16px rgba(45, 35, 66, .45);
+  --shadow-deep: 0 2px 4px rgba(45, 35, 66, .14), 0 8px 16px -2px rgba(45, 35, 66, .22), 0 24px 48px -8px rgba(45, 35, 66, .35);
+  --shadow-float: 0 6px 12px rgba(45, 35, 66, .18), 0 16px 32px -4px rgba(45, 35, 66, .28), 0 40px 80px -12px rgba(45, 35, 66, .40);
+  --shadow-hard: 0 4px 0 rgba(45, 35, 66, .25), 0 8px 16px rgba(45, 35, 66, .20);
+}
+
+/* ================= Основа ================= */
+* { box-sizing: border-box; }
+html {
+  background-color: var(--bg);
+  background-image: var(--bg-image);
+  background-repeat: repeat;
+  background-size: var(--bg-size);
+}
+
+body {
+  margin: 0;
+  color: var(--fg);
+  font: 16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.lock { overflow: hidden; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+main { padding: 0 var(--pad) 48px; min-height: 60vh; }
+footer { padding: 20px var(--pad) 36px; color: var(--mut); font-size: 13px; }
+
+.hide { display: none !important; }
+
+
+/* ================= Шапка и меню ================= */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 32px;
+  padding: 16px var(--pad);
+  margin-bottom: 28px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow-s);
+}
+
+#brand { text-decoration: none; font-weight: 600; letter-spacing: .01em; }
+.hr { display: flex; gap: 22px; align-items: center; }
+#nav { display: flex; gap: 22px; }
+
+#nav a,
+.tabs a,
+#langs button {
+  color: var(--mut);
+  text-decoration: none;
+  transition: color .2s;
+}
+
+#langs button {
+  font: inherit;
+  font-size: 14px;
+  background: none;
+  border: 0;
+  padding: 0 0 0 8px;
+  cursor: pointer;
+}
+
+#nav a:hover, #nav a.on,
+.tabs a:hover, .tabs a.on,
+#nav a:hover, .tabs a:hover, #langs button:hover { color: var(--accent); }
+
+#nav a.on, .tabs a.on, #langs button.on { color: var(--fg); }
+
+
+/* Вкладки лет */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0 0 20px;
+  font-size: 14px;
+}
+
+
+/* ================= Сетка фото ================= */
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap);
+  margin-bottom: var(--gap);
+}
+
+.ph {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  background: var(--c, var(--ph-bg));
+  overflow: hidden;
+  border-radius: 3px;
+  box-shadow: var(--shadow-s);
+  transition: box-shadow .2s;
+}
+
+.ph:hover { box-shadow: var(--shadow-m); }
+.ph img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s; }
+.ph img.ok { opacity: 1; }
+
+
+/* ================= Главная ================= */
+.intro {
+  display: flex;
+  gap: var(--pad);
+  align-items: flex-start;
+  margin-bottom: calc(var(--pad) * 1.4);
+}
+
+.intro .ph {
+  flex: none !important;
+  width: min(66%, calc(var(--hero-h) * var(--r)));
+}
+
+.intro .prose {
+  flex: 1;
+  min-width: 0;
+
+  /* Небольшая карточка приветствия */
+  padding: clamp(20px, 2.5vw, 32px);
+  background: var(--surface);
+  background-color: var(--card-bg);
+  border: 3px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow-s);
+  position: relative;
+}
+
+/* Небольшой синий акцент сверху */
+.intro .prose::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 24px;
+  width: 42px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 0 0 2px 2px;
+}
+
+.prose {
+  max-width: 62ch;
+  padding-top: 6px;
+}
+
+.prose h1, .prose h2 {
+  font-weight: 500;
+  letter-spacing: -.015em;
+  line-height: 1.2;
+}
+
+.prose h1 {
+  font-size: clamp(30px, 4.2vw, 46px);
+  margin: 0 0 .6em;
+}
+
+.prose h2 {
+  font-size: 22px;
+  margin: 1.6em 0 .5em;
+}
+
+.prose a {
+  text-underline-offset: 3px;
+  /* text-decoration-color: var(--mut); */
+  text-decoration-color: var(--accent);
+  transition: color .2s, text-decoration-color .2s;
+}
+
+.prose a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* Ссылки на главной чуть выразительнее */
+.intro .prose a {
+  color: var(--accent);
+  text-decoration-color: transparent;
+}
+
+.intro .prose a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.empty { color: var(--mut); }
+
+.sect {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  margin: 0 0 16px;
+}
+
+@media (max-width: 800px) {
+  .intro { flex-direction: column; }
+  .intro .ph { width: min(100%, calc(var(--hero-h) * var(--r))); }
+}
+
+
+/* ================= Просмотр фото ================= */
+#viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: var(--viewer-bg);
+  display: flex;
+  flex-direction: column;
+}
+
+#viewer[hidden] { display: none; }
+#viewer, #viewer * { touch-action: manipulation; }
+
+.stage { position: relative; flex: 1; min-height: 0; }
+
+.stage img {
+  position: absolute;
+  inset: 16px;
+  width: calc(100% - 32px);
+  height: calc(100% - 32px);
+  object-fit: contain;
+}
+
+
+/* Левый и правый край: листание */
+.zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 30%;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#vl { left: 0; }
+#vr { right: 0; }
+
+
+/* Крестик */
+#vx {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--mut);
+  cursor: pointer;
+  transition: color .2s, background-color .2s, box-shadow .2s;
+}
+
+#vx:hover {
+  color: var(--fg);
+  background: var(--surface);
+  box-shadow: var(--shadow-s);
+}
+
+
+/* Кнопка полноэкранного режима */
+#vf {
+  position: absolute;
+  top: 8px;
+  right: 60px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  color: var(--mut);
+  cursor: pointer;
+  transition: color .2s, background-color .2s, box-shadow .2s;
+}
+
+#vf[hidden] { display: none; }
+
+#vf:hover {
+  color: var(--fg);
+  background: var(--surface);
+  box-shadow: var(--shadow-s);
+}
+
+#vf .i-exit { display: none; }
+#vf[aria-pressed="true"] .i-enter { display: none; }
+#vf[aria-pressed="true"] .i-exit { display: inline; }
+
+
+/* Подпись под фото */
+#cap {
+  padding: 8px var(--pad) 18px;
+  min-height: 64px;
+  text-align: center;
+  font-size: 14px;
+  white-space: pre-line;
+}
+
+#cap b { display: block; font-weight: 600; }
+#cap p { margin: 2px 0 4px; }
+#cap small { display: block; color: var(--mut); }
+
+
+/* Кнопки «Оригинал» и «Поделиться» */
+#cap .orig,
+#cap .share {
+  display: inline-block;
+  margin: 6px 3px 0;
+  padding: 3px 12px;
+  font: inherit;
+  color: var(--mut);
+  text-decoration: none;
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-s);
+  cursor: pointer;
+  transition: color .2s, box-shadow .2s;
+}
+
+#cap .orig:hover,
+#cap .share:hover {
+  color: var(--fg);
+  box-shadow: var(--shadow-m);
+}
+
+/* Полноэкранный режим: только фото, без подписи и кнопок */
+:fullscreen #cap,
+:fullscreen #vx,
+:fullscreen #vf { display: none; }
+
+/* Скрыть рамку в полноэкранном режиме */
+:fullscreen .stage img { inset: 0; width: 100%; height: 100%; }
+
+/* Цвет рамки в полноэкранном режиме */
+:fullscreen #viewer { background: var(--fs-bg); }
+
+/* ================= Страницы и категории ================= */
+#nav { margin-right: auto; }
+
+#cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  align-items: center;
+}
+
+#cats a {
+  color: var(--mut);
+  text-decoration: none;
+  transition: color .2s;
+}
+
+#cats a:hover { color: var(--accent); }
+#cats a.on { color: var(--fg); }
+
+
+/* Выпадающий список категории */
+.dd { position: relative; padding: 6px 0; }
+
+.dd-menu {
+  position: absolute;
+  top: 100%;
+  left: -14px;
+  z-index: 5;
+  min-width: 180px;
+  padding: 10px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  white-space: nowrap;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-m);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .15s;
+}
+
+.dd:focus-within .dd-menu { visibility: visible; opacity: 1; }
+
+@media (hover: hover) {
+  .dd:hover .dd-menu { visibility: visible; opacity: 1; }
+}
+
+
+/* Содержимое страницы */
+.crumbs { margin: 0 0 10px; font-size: 14px; color: var(--mut); }
+.crumbs a, .kids a { text-decoration: none; }
+.crumbs a:hover, .kids a:hover { color: var(--accent); }
+.kids { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 6px; }
+.prose img { max-width: 100%; height: auto; }
+
+@media (max-width: 700px) {
+  #nav { margin-right: 0; }
+  .hr { width: 100%; justify-content: space-between; }
+}
+
+
+/* Pages и обо мне: колонка по центру */
+.prose.page { max-width: 60%; margin: 0 auto; }
+
+.prose.page img {
+  max-width: 75%;
+  margin: 16px auto;
+  border-radius: 3px;
+  box-shadow: var(--shadow-l);
+}
+
+/* Фото тоже по центру */
+.prose.page img { display: block; }
+
+@media (max-width: 900px) {
+  .prose.page { max-width: 100%; }
+}
+
+
+/* ================= Альбомы ================= */
+.albs {
+  font-weight: 600;
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+}
+
+/* Вложенные альбомы: сеткой по 4 в ряд (на узких экранах по 2) */
+.albs.grid, .albs .albs {
+  font-weight: normal;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, max-content));
+  justify-content: start;
+  gap: 4px 20px;
+  margin: 6px 0 20px;
+}
+
+.albs .albs .albs {
+  font-weight: normal;
+  display: block;
+  margin: 4px 0 4px 18px;
+}
+
+@media (max-width: 900px) {
+  .albs.grid, .albs .albs {
+    grid-template-columns: repeat(2, minmax(0, max-content));
+  }
+}
+
+.albs li { margin: 4px 0; }
+.albs a { text-decoration: none; transition: color .2s; }
+.albs a:hover { color: var(--accent); }
+
+
+/* Счётчик фото под сеткой */
+.count {
+  margin: 28px 0 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--mut);
+}
+
+
+/* Невидимая зона слева: клик прокручивает страницу вверх */
+#totop {
+  position: fixed;
+  left: 0;
+  top: 20%;
+  bottom: 0;
+  width: var(--pad);
+  z-index: 5;
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+/* Класс чтобы убрать у некоторых фото тень */
+.prose.page img.no-shadow {
+  box-shadow: none;
+}
+
+/* Кнопка смены темы */
+#theme {
+  display: inline-flex;
+  align-items: center;
+  margin-left: -10px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--mut);
+  cursor: pointer;
+  transition: color .2s;
+}
+#theme:hover { color: var(--accent); }

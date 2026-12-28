@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-img
+.cache
+*.bak
+.DS_Store
+Thumbs.db
+
+/photos/
+/content/
+/pages/
+/config.json
+
+scripts/s3.conf
+my/

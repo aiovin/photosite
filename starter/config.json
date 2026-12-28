@@ -1,0 +1,13 @@
+{
+  "title": "sitename",
+  "defaultLang": "ru",
+  "langs": ["ru", "en"],
+  "defaultTheme": "dark",
+  "perRow": { "wide": 3, "narrow": 2 },
+  "shareButton": true,
+  "siteUrl": "",
+  "imagesBase": "",
+  "originals": false,
+  "originalsBase": "",
+  "publishRepo": ""
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Photos</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>(function(){var d='dark',m=null;try{m=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=(m==='light'||m==='dark')?m:d})()</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a id="brand" href="#/home"></a>
+  <nav id="nav"></nav>
+  <div class="hr"><nav id="cats"></nav><div id="langs"></div><button id="theme" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div>
+</header>
+<main></main>
+<footer id="foot"></footer>
+<div id="totop" aria-hidden="true"></div>
+<div id="viewer" hidden>
+  <button id="vf" aria-label="Fullscreen" aria-pressed="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="i-enter" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="i-exit" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+  </button>
+  <button id="vx" aria-label="×">×</button>
+  <div class="stage">
+    <img id="vimg" alt="">
+    <button class="zone" id="vl" aria-label="←"></button>
+    <button class="zone" id="vr" aria-label="→"></button>
+  </div>
+  <div id="cap"></div>
+</div>
+<noscript>JavaScript is required.</noscript>
+<script src="app.js"></script>
+</body>
+</html>
