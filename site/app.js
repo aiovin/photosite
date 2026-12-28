@@ -15,14 +15,14 @@ const ph = (p, sizes, lazy = 1, cls = '') =>
   `<img src="${imgUrl(p.v[0][0])}" srcset="${p.v.map(([n, w]) => `${imgUrl(n)} ${w}w`).join(',')}" sizes="${sizes}" width="${p.w}" height="${p.h}"${lazy ? ' loading="lazy"' : ''} alt="${esc(loc(p.title) || p.id)}"></a>`;
 
 // Сетка: в каждом ряду одно и то же число фото
-// Чтобы на 1080p и 2K в сетке грузилась самая маленькая копия (640, около 15-20 КБ) поменять 34vw на 25vw
+// Чтобы на 1080p и 2K в сетке грузилась самая маленькая копия (640): сделать '25vw' : '52vw' (чтобы в сетке 1280: '34vw' : '52vw')
 function grid(ps) {
   if (!ps.length) return `<p class="empty">${esc(t('empty'))}</p>`;
   const n = matchMedia('(min-width:900px)').matches ? D.config.perRow.wide : D.config.perRow.narrow;
   let h = '';
   for (let i = 0; i < ps.length; i += n) {
     const r = ps.slice(i, i + n);
-    h += `<div class="row"${r.length < n ? ` style="max-width:${r.length / n * 100}%"` : ''}>${r.map(p => ph(p, n > 2 ? '34vw' : '52vw')).join('')}</div>`;
+    h += `<div class="row"${r.length < n ? ` style="max-width:${r.length / n * 100}%"` : ''}>${r.map(p => ph(p, n > 2 ? '25vw' : '52vw')).join('')}</div>`;
   }
   return h + `<p class="count">${ps.length}</p>`;
 }
@@ -128,9 +128,9 @@ async function route() {
   viewer();
 }
 
-// 1.6 = почти все фото на 1080p мониторе при отрытии будут грузить наименее сжатую версию фото (2560)
+// "(devicePixelRatio || 1) * 1.6" = почти все фото на 1080p мониторе при отрытии будут грузить наименее сжатую версию фото (2560). Можно и 1.3, 1.6 это запас для 1:1 фото.
 const best = p => {
-  const need = Math.min(innerWidth, (innerHeight - 90) * p.w / p.h) * (devicePixelRatio || 1) * 1.6;
+  const need = Math.min(innerWidth, (innerHeight - 90) * p.w / p.h) * (devicePixelRatio || 1);
   return imgUrl((p.v.find(x => x[1] >= need) || p.v.at(-1))[0]);
 };
 const fdate = s => {

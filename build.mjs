@@ -14,7 +14,7 @@ for (const m of ['log', 'warn', 'error']) {
 }
 
 const SIZES = [640, 1280, 2560]; // длинная сторона, px
-const QUALITY = { 640: 80, 1280: 84, 2560: 90 }; // качество webp для каждого размера
+const QUALITY = { 640: 74, 1280: 80, 2560: 86 }; // качество webp для каждого размера
 const DIST = 'dist', CACHE = '.cache', IMG_OUT = 'dist-img';
 // Корень пользовательских данных: my/ (если есть), иначе шаблон starter/
 const MY = existsSync('my') ? 'my' : 'starter';
