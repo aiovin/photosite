@@ -232,7 +232,12 @@ $('#cap').addEventListener('click', async e => {
   try {
     // сенсорные устройства: системное "Поделиться", на компьютере: копирование ссылки
     if (matchMedia('(pointer: coarse)').matches && navigator.share) await navigator.share({ url: b.dataset.u });
-    else { await navigator.clipboard.writeText(b.dataset.u); b.textContent = t('copied'); }
+    else {
+      const original = b.textContent;
+      await navigator.clipboard.writeText(b.dataset.u);
+      b.textContent = t('copied');
+      setTimeout(() => b.textContent = original, 2000);
+    }
   } catch {}
 });
 addEventListener('keydown', e => {
