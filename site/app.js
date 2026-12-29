@@ -260,6 +260,36 @@ $('#viewer').addEventListener('touchend', e => {
   else if (dy > 90 && dy > Math.abs(dx) * 1.5) close();
 }, { passive: true });
 document.addEventListener('load', e => { if (e.target.tagName === 'IMG') e.target.classList.add('ok'); }, true);
+
+// Увеличение картинок из страниц
+const lb = document.createElement('div');
+lb.id = 'lb';
+lb.hidden = true;
+lb.innerHTML = '<img alt="">';
+document.body.appendChild(lb);
+const lbImg = lb.firstChild;
+const lbClose = () => {
+  if (lb.hidden) return;
+  lb.hidden = true;
+  lbImg.removeAttribute('src');
+  document.body.classList.remove('lock');
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+};
+$('main').addEventListener('click', e => {
+  const im = e.target.closest('.prose img');
+  if (!im || im.closest('a') || im.matches('.no-zoom, .no-shadow')) return;
+  lbImg.src = im.currentSrc || im.src;
+  lbImg.alt = im.alt;
+  lb.hidden = false;
+  document.body.classList.add('lock');
+});
+lb.addEventListener('click', lbClose);
+addEventListener('keydown', e => {
+  if (lb.hidden) return;
+  if (e.key === 'Escape') lbClose(); else if (e.code === 'KeyF') toggleFs();
+});
+addEventListener('hashchange', lbClose);
+
 addEventListener('hashchange', route);
 matchMedia('(min-width:900px)').addEventListener('change', () => { shown = null; route(); });
 
