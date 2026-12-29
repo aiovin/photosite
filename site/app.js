@@ -230,7 +230,8 @@ $('#cap').addEventListener('click', async e => {
   const b = e.target.closest('.share');
   if (!b) return;
   try {
-    if (navigator.share) await navigator.share({ url: b.dataset.u });
+    // сенсорные устройства: системное "Поделиться", на компьютере: копирование ссылки
+    if (matchMedia('(pointer: coarse)').matches && navigator.share) await navigator.share({ url: b.dataset.u });
     else { await navigator.clipboard.writeText(b.dataset.u); b.textContent = t('copied'); }
   } catch {}
 });

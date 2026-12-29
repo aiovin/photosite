@@ -310,7 +310,7 @@ async function build() {
         const to = `../../#/${inFeed ? 'feed' : 'album/' + albs[0].split('/').map(encodeURIComponent).join('/')}/${encodeURIComponent(id)}`;
         share = `p/${safe}/`;
         await mkdir(`${DIST}/p/${safe}`, { recursive: true });
-        await writeFile(`${DIST}/p/${safe}/index.html`, `<!doctype html><html><head><meta charset="utf-8"><title>${ea(ttl)}</title>` + ogTags(ttl, desc, base + share, (remote ? imgBase : base + 'img/') + ogf) + `<meta http-equiv="refresh" content="0;url=${to}"><script>location.replace(${JSON.stringify(to)})</script></head><body><a href="${to}">${ea(ttl)}</a></body></html>`);
+        await writeFile(`${DIST}/p/${safe}/index.html`, `<!doctype html><html><head><meta charset="utf-8"><title>${ea(ttl)}</title>` + ogTags(ttl, desc, base + share, (remote ? imgBase : base + 'img/') + ogf) + `<script>location.replace(${JSON.stringify(to)})</script></head><body><a href="${to}">${ea(ttl)}</a></body></html>`);
       }
 
       photos.push({
