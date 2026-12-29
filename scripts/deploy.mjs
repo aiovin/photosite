@@ -28,6 +28,15 @@ if (cfg.imagesBase && !process.argv.includes('--yes')) {
 }
 if (run('node', ['build.mjs']) !== 0) process.exit(1);
 
+
+// Защита от публикации пустого сайта (например, на новом компьютере, где ещё нет оригиналов фото)
+const built = JSON.parse(readFileSync('dist/data.json', 'utf8'));
+if (!built.photos.length && !process.argv.includes('--yes')) {
+  console.log('В сборке 0 фото: публикация отменена, чтобы не затереть сайт пустым.');
+  console.log('Проверьте my/photos (на новом компьютере: bash scripts/download-originals-s3.sh). Принудительно: npm run deploy -- --yes');
+  process.exit(1);
+}
+
 const branch = cfg.publishBranch || 'main';
 console.log(`Публикация в ${cfg.publishRepo} (ветка ${branch})...`);
 const code = run('npx', ['gh-pages', '-d', 'dist', '--no-history', '--nojekyll', '-r', cfg.publishRepo, '-b', branch]);
